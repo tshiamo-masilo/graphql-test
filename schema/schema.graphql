@@ -1,0 +1,39 @@
+type City {
+  name: String!
+  country: String!
+  latitude: Float!
+  longitude: Float!
+}
+
+type DailyForecast {
+  date: String!
+  maxTemp: Float!
+  minTemp: Float!
+  precipitationProbability: Float!
+  windSpeed: Float!
+  weatherCode: Int!
+}
+
+type ActivityRanking {
+  activity: String!
+  score: Int!
+  reason: String!
+}
+
+type CityForecastResponse {
+  city: City!
+  forecast: [DailyForecast!]!
+  rankedActivities: [ActivityRanking!]!
+}
+
+type Query {
+  """
+  Search for cities based on partial or complete name
+  """
+  searchCities(query: String!): [City!]!
+  
+  """
+  Get weather forecast and activity rankings for a city
+  """
+  getCityForecast(city: String!): CityForecastResponse!
+}
